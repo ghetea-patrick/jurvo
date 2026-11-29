@@ -210,10 +210,10 @@ A movement can optionally specify a step and delay using a second pair of parent
 | Command | Step | Delay |
 |---|---|---|
 | `(90)A;` | Global default | Global default |
-| `(90)A(10|20);` | 10 degrees | 20 ms |
-| `(90)A(|20);` | Global default | 20 ms |
-| `(90)A(10|);` | 10 degrees | Global default |
-| `(90)A(|);` | Global default | Global default |
+| `(90)A(10\|20);` | 10 degrees | 20 ms |
+| `(90)A(\|20);` | Global default | 20 ms |
+| `(90)A(10\|);` | 10 degrees | Global default |
+| `(90)A(\|);` | Global default | Global default |
 
 `(|)` is valid. It explicitly leaves both values unspecified and behaves like omitting the parameter parentheses entirely, unless a macro is present.
 
