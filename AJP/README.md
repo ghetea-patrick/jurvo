@@ -1,13 +1,10 @@
-# Jurvo AJP
+# AJP
 
 **Absolute Jurvo Protocol** is a compact serial command protocol for controlling configured servos and invoking registered C++ functions on Arduino.
 
 AJP is designed around a small command language, fixed-capacity registries, and a sequential runtime. Commands arrive as a character stream, are parsed until their terminating semicolon, and are then scheduled in the order they were received.
 
 The syntax is intentionally readable. A movement command describes the target, the servo, and optionally how the movement should be performed. Metadata queries use object-style attributes. Functions and movement profiles are registered by the sketch.
-
-> [!NOTE]
-> This README describes the AJP 2.0.0 implementation in this folder. The header is the source of truth for compile-time limits and public declarations.
 
 ## Contents
 
