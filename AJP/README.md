@@ -1,5 +1,11 @@
 # AJP
 
+> [!IMPORTANT]
+> This README is still a work in progress. Please treat any rendering issues, inconsistencies, or lack of polish as temporary artifacts while the project is being refined.
+> Jurvo will receive a comprehensive cleanup and visual overhaul over the coming days (or weeks).
+> That said, AJP is fully functional and ready to use today. I've tested it extensively on my own robotics hardware, and all core features are working as intended. While I may make some aesthetic improvements and minor API refinons in the future, any breaking changes are expected to be rare.
+> **You do not need to wait for this notice to disappear before using the project. The functionality is already complete and operational.**
+
 **Absolute Jurvo Protocol (AJP)** is a compact command protocol for
 controlling configured servos and invoking registered C++ functions in
 microcontroller-based embedded systems.
