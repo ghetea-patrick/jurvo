@@ -91,7 +91,7 @@ For the Arduino IDE reference implementation:
 The build system compiles `AJP.cpp` automatically. Do not include the
 `.cpp` file directly in the sketch.
 
-> [!NOTE] The source interface shown here currently relies on
+>[!NOTE] The source interface shown here currently relies on
 > Arduino-compatible types and facilities. A port to a different
 > embedded framework may need a platform-specific serial `Stream`
 > adapter and servo-output implementation. AJP's command grammar and
