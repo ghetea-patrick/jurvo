@@ -91,7 +91,7 @@ For the Arduino IDE reference implementation:
 The build system compiles `AJP.cpp` automatically. Do not include the
 `.cpp` file directly in the sketch.
 
-> [!NOTE] The source interface shown here currently relies on
+> [NOTE] The source interface shown here currently relies on
 > Arduino-compatible types and facilities. A port to a different
 > embedded framework may need a platform-specific serial `Stream`
 > adapter and servo-output implementation. AJP's command grammar and
@@ -146,7 +146,7 @@ name, pin, minimum, between, maximum
 The `between` value is the servo's configured home position. It is also
 the initial logical position assigned during registration.
 
-> [!IMPORTANT] Call `jurvo.runtime()` continuously from the main loop.
+> [IMPORTANT] Call `jurvo.runtime()` continuously from the main loop.
 > It services the parser, command queue, and non-blocking movement
 > scheduler. Avoid long delays in the main loop and in registered
 > callbacks.
@@ -220,7 +220,7 @@ A command without `;` is incomplete and is never executed. If no
 character arrives before the configured command timeout, AJP reports
 `-124` and resets the incomplete parser state.
 
-> [!CAUTION] Do not insert spaces into commands. Send `(90)A(1|20);`,
+> [CAUTION] Do not insert spaces into commands. Send `(90)A(1|20);`,
 > not `(90) A (1|20);`.
 
 ## Servo registration
@@ -465,7 +465,7 @@ values.
 
 For example, `(90)A(2|20)<instant>;` is rejected with `-122`.
 
-> [!NOTE] `instant` means that AJP issues the target command
+> [NOTE] `instant` means that AJP issues the target command
 > immediately. A standard hobby servo still needs physical time to move.
 > AJP does not provide physical position feedback.
 
@@ -556,7 +556,7 @@ Values are returned in registration order, separated by one space.
   Query    Meaning
   -------- ------------------------------------
   `?$;`    Names of all registered servos.
-  `?\\;`   Names of all registered functions.
+  `?\;`   Names of all registered functions.
 
 Names are returned in registration order, separated by one space.
 
@@ -629,7 +629,7 @@ A B AA
 **Request 5:**
 
 ``` text
-?\\;
+?\;
 ```
 
 **Response:**
@@ -745,7 +745,7 @@ If the callback returns `false`:
 
 ### Callback considerations
 
-> [!IMPORTANT] Function callbacks run synchronously when their
+> [IMPORTANT] Function callbacks run synchronously when their
 > commands reach the front of the execution queue. Keep them short and
 > non-blocking. A long callback prevents AJP from servicing serial input
 > and servo movement.
@@ -815,7 +815,7 @@ the application-visible serial output is:
 The movement itself produces no success line. The query and callback
 output appear only when their commands reach the front of the queue.
 
-> [!CAUTION] The command queue is finite. If commands arrive faster
+> [CAUTION] The command queue is finite. If commands arrive faster
 > than the runtime can accept them, the queue can fill. Check for
 > numeric errors and avoid flooding the serial port.
 
@@ -1127,7 +1127,7 @@ serial peripheral or configure its baud rate.
 
 ## Important notes
 
-> [!WARNING] Power servos from a suitable external supply when
+> [WARNING] Power servos from a suitable external supply when
 > required by their current draw. Connect the external supply ground to
 > the controller ground. Do not assume a microcontroller board's logic
 > supply can safely power multiple servos.
