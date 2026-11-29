@@ -259,9 +259,9 @@ An explicit step overrides only the macro's step. An explicit delay overrides on
 | Command | Effective step | Effective delay |
 |---|---|---|
 | `(90)A<chill>;` | `chill` step | `chill` delay |
-| `(90)A(2|)<chill>;` | 2 degrees | `chill` delay |
-| `(90)A(|15)<chill>;` | `chill` step | 15 ms |
-| `(90)A(|)<chill>;` | `chill` step | `chill` delay |
+| `(90)A(2\|)<chill>;` | 2 degrees | `chill` delay |
+| `(90)A(\|15)<chill>;` | `chill` step | 15 ms |
+| `(90)A(\|)<chill>;` | `chill` step | `chill` delay |
 | `(90)A;` | Global default | Global default |
 
 ### Built-in `instant` macro
