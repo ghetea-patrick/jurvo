@@ -137,7 +137,7 @@ namespace Jurvo
         bool newServo(const char *name, uint8_t pin, Angle minimum, Angle between, Angle maximum, uint16_t minimumPulseUs = 544, uint16_t maximumPulseUs = 2400);
         bool newServo(const char *name, uint8_t pin, Angle minimum, Angle between, Angle maximum, uint16_t minimumPulseUs, uint16_t maximumPulseUs, Angle pip);
         bool newFunction(const char *name, int32_t defaultValue, FunctionCallback callback, void *context = nullptr);
-        bool newMacro(const char *name, int32_t amount, bool pop = false);
+        bool newMacro(const char *name, int32_t amount, bool inPip = false);
 
         bool setDefaultPip(Angle pip);
         bool setServoPip(const char *name, Angle pip);
@@ -235,7 +235,7 @@ namespace Jurvo
         {
             char name[JURVO_RJP_MAX_NAME_LENGTH + 1];
             int32_t amount;
-            bool pop;
+            bool inPip;
         };
 
         struct NumberAccumulator

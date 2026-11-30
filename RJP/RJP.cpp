@@ -76,7 +76,7 @@ namespace Jurvo
         {
             macros_[i].name[0] = '\0';
             macros_[i].amount = 0;
-            macros_[i].pop = false;
+            macros_[i].inPip = false;
         }
 
         resetParser();
@@ -251,7 +251,7 @@ namespace Jurvo
         return true;
     }
 
-    bool RJP::newMacro(const char *name, int32_t amount, bool pop)
+    bool RJP::newMacro(const char *name, int32_t amount, bool inPip)
     {
         char validatedName[JURVO_RJP_MAX_NAME_LENGTH + 1];
 
@@ -281,7 +281,7 @@ namespace Jurvo
         }
 
         const int64_t magnitude = amount < 0 ? -static_cast<int64_t>(amount) : static_cast<int64_t>(amount);
-        if (amount == 0 || (!pop && magnitude > 99999LL))
+        if (amount == 0 || (!inPip && magnitude > 99999LL))
         {
             reportConfigurationError(ErrorInvalidMacroAmount);
             return false;
@@ -290,7 +290,7 @@ namespace Jurvo
         MacroEntry &entry = macros_[macroCount_];
         strcpy(entry.name, validatedName);
         entry.amount = amount;
-        entry.pop = pop;
+        entry.inPip = inPip;
         ++macroCount_;
         lastError_ = 0;
         return true;
@@ -1167,7 +1167,7 @@ namespace Jurvo
         }
 
         const MacroEntry &macro = macros_[static_cast<uint8_t>(index)];
-        finishRelativeCommand(macro.pop ? RelativePips : RelativeDegrees, macro.amount);
+        finishRelativeCommand(macro.inPip ? RelativePips : RelativeDegrees, macro.amount);
     }
 
     void RJP::finishQuery(uint8_t attribute)

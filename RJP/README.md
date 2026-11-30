@@ -309,13 +309,13 @@ RJP macros describe a signed relative displacement. A macro can represent either
 The registration signature is:
 
 ```cpp
-newMacro(name, amount, pop);
+newMacro(name, amount, inPip);
 ```
 
 - `name` is a lowercase identifier.
 - `amount` is signed.
-- With `pop == false`, `amount` is a fixed angular displacement in **centidegrees**.
-- With `pop == true`, `amount` is a signed integer number of pips.
+- With `inPip == false`, `amount` is a fixed angular displacement in **centidegrees**.
+- With `inPip == true`, `amount` is a signed integer number of pips.
 
 Use `delta()` to convert an ordinary signed degree value into the fixed-point amount expected by a degree-based macro:
 
@@ -554,7 +554,7 @@ The public interface is declared in `RJP.h`.
 | `newServo(name, pin, minimum, between, maximum, minPulseUs, maxPulseUs)` | Register and attach a servo using the current default pip. Pulse arguments are optional. |
 | `newServo(name, pin, minimum, between, maximum, minPulseUs, maxPulseUs, pip)` | Register and attach a servo with an explicit pip. |
 | `newFunction(name, defaultValue, callback, context)` | Register a C++ callback. |
-| `newMacro(name, amount, pop)` | Register a signed degree-based or pip-based relative macro. |
+| `newMacro(name, amount, inPip)` | Register a signed degree-based or pip-based relative macro. |
 | `setDefaultPip(pip)` | Change the default pip for subsequently registered servos. |
 | `setServoPip(name, pip)` | Change the pip of a registered servo. |
 | `defaultPip()` | Read the default pip. |
